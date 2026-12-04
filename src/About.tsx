@@ -7,7 +7,7 @@ export default function About({onClose,onSources}:{onClose:()=>void;onSources:()
   return <Modal title="소개" onClose={onClose}><div className="about-site">
     <p className="about-lead">러시아 18세기 문학의 인물과 사전 속 참조 관계를 탐색하는 연구·교육용 사이트입니다.</p>
     <p>『18세기 러시아 작가 사전』 1–3권을 바탕으로 제작된 원 관계망에서 104인을 재구성하고, 인물·교육 정보와 문헌 근거를 연결했습니다.</p>
-    <p className="about-credit"><ProjectCredit allNames/></p>
+    <p className="about-credit"><ProjectCredit/></p>
     <h3>이용 방법</h3>
     <ul>
       <li>관계도·목록·연표에서 같은 인물 집합을 살펴볼 수 있습니다.</li>
