@@ -1,5 +1,6 @@
 import {h,useLanguage} from './i18n';
 import References from './References';
+import VisitorCount from './VisitorCount';
 import About from './About';
 import ProjectCredit from './ProjectCredit';
 import {AdminReports} from './Reports';
@@ -114,6 +115,7 @@ export default function App({initialData,initialHash}:{initialData?:Data;initial
           <button onClick={e=>{copy();e.currentTarget.closest('details')?.removeAttribute('open');}}><Icon name="link" size={16}/>현재 화면 주소 복사</button>
           <button onClick={e=>{csv();e.currentTarget.closest('details')?.removeAttribute('open');}}><Icon name="download" size={16}/>검색 결과 CSV 받기</button>
           <label><input type="checkbox" checked={labels} onChange={e=>setLabels(e.target.checked)}/>관계도 이름 모두 표시</label>
+          <VisitorCount/>
           <p>데이터 v05 · 화면 v08<br/>생몰연도는 원문에서 먼저 제시된 해로 표시·검색합니다. 불확실한 연도와 원문 표기는 함께 보존합니다.</p>
         </div>
       </details>
