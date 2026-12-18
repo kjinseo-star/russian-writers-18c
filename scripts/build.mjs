@@ -19,7 +19,7 @@ async function versionedUrl(file, url = './' + file) {
 const stylesheet = await versionedUrl('app.css');
 const script = await versionedUrl('app.js');
 await writeFile('dist/index.html',`<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="18세기 러시아 작가 104인의 사전 기반 인물 정보와 참조망을 탐색하는 연구·교육용 시제품."><title>18세기 작가 관계도 · 104인</title><link rel="stylesheet" href="${stylesheet}"></head><body><div id="root"></div><noscript>이 시제품의 검색과 시각화에는 JavaScript가 필요합니다.</noscript><script src="${script}"></script></body></html>`);
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="18세기 러시아 작가 104인의 사전 기반 인물 정보와 참조망을 탐색하는 연구·교육용 시제품."><title>18세기 러시아 작가 관계도 · 104인 공개판v1.0</title><link rel="stylesheet" href="${stylesheet}"></head><body><div id="root"></div><noscript>이 시제품의 검색과 시각화에는 JavaScript가 필요합니다.</noscript><script src="${script}"></script></body></html>`);
 const entry = await versionedUrl('index.html', './dist/');
 await writeFile('index.html',`<!doctype html>
 <html lang="ko">

@@ -96,8 +96,8 @@ export default function App({initialData,initialHash}:{initialData?:Data;initial
 
   return <div className="app-shell">
     <header className="masthead">
-      <button className="brand" onClick={reset} aria-label="104인 관계도 처음 화면"><Icon name="network" size={24}/><span>18세기 작가 관계도</span></button>
-      <span className="scope-badge">104인 · 검토본</span>
+      <button className="brand" onClick={reset} aria-label="104인 관계도 처음 화면"><Icon name="network" size={24}/><span>18세기 러시아 작가 관계도</span></button>
+      <span className="scope-badge">104인 공개판v1.0</span>
       <div className="language-links" role="group" aria-label="언어 선택">
         {(['ko','en','ru'] as const).filter(code=>code!==lang).map(code=>(
           <button type="button" key={code} lang={code} translate="no" onClick={()=>changeLanguage(code)}>
