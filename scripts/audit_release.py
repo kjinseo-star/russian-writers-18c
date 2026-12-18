@@ -9,6 +9,18 @@ expected = json.loads((ROOT / 'docs/v08-checksums.json').read_text())
 for name, digest in expected.items():
     if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
         raise ValueError('Files differ from the public release: ' + name)
+
+# A stale link can load an earlier language menu even when the files themselves pass.
+page = (ROOT / 'dist/index.html').read_text(encoding='utf-8')
+for asset, attribute in [('app.js', 'src'), ('app.css', 'href')]:
+    version = expected['dist/' + asset][:12]
+    if f'{attribute}="./{asset}?v={version}"' not in page:
+        raise ValueError('Stale asset URL: ' + asset)
+entry = './dist/?v=' + expected['dist/index.html'][:12]
+landing = (ROOT / 'index.html').read_text(encoding='utf-8')
+if f'url={entry}"' not in landing or f'href="{entry}"' not in landing:
+    raise ValueError('Stale site redirect')
+
 data = json.loads((ROOT / 'dist/app-data.json').read_text())
 people = {p['id']: p for p in data['people']}
 edges = [(e['source'], e['target']) for e in data['edges']]
