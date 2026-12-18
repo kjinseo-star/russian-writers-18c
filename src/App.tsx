@@ -1,4 +1,4 @@
-import {h,useLanguage,type Language} from './i18n';
+import {h,useLanguage} from './i18n';
 import References from './References';
 import About from './About';
 import ProjectCredit from './ProjectCredit';
@@ -98,13 +98,13 @@ export default function App({initialData,initialHash}:{initialData?:Data;initial
     <header className="masthead">
       <button className="brand" onClick={reset} aria-label="104인 관계도 처음 화면"><Icon name="network" size={24}/><span>18세기 작가 관계도</span></button>
       <span className="scope-badge">104인 · 검토본</span>
-      <select className="language-select" aria-label="언어 선택" value={lang} onChange={e=>changeLanguage(e.target.value as Language)}>
-        {(['ko','en','ru'] as const).map(code=>(
-          <option key={code} value={code} lang={code} translate="no" hidden={code===lang} disabled={code===lang}>
+      <div className="language-links" role="group" aria-label="언어 선택">
+        {(['ko','en','ru'] as const).filter(code=>code!==lang).map(code=>(
+          <button type="button" key={code} lang={code} translate="no" onClick={()=>changeLanguage(code)}>
             {{ko:'한국어',en:'English',ru:'Русский'}[code]}
-          </option>
+          </button>
         ))}
-      </select>
+      </div>
       <details className="more-menu">
         <summary aria-label="추가 기능">···</summary>
         <div className="menu-content">
